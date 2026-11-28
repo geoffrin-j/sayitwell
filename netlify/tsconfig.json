@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["functions", "shared", "../src/courses/*/catalog.ts", "../src/courses/registry.ts", "../src/content/schema.ts", "../src/lib/keyPoints.ts"]
+}

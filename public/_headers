@@ -1,0 +1,12 @@
+# Used when the built folder is uploaded by drag and drop (netlify.toml is only read on Git/CLI deploys).
+# Built files under /assets have a content hash in their names, so browsers can keep them for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The page itself is re-checked on each visit so new content shows straight away.
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate

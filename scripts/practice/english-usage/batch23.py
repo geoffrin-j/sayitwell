@@ -1,0 +1,180 @@
+"""Say It Well, twenty-third batch (Unit 11 pronunciation): 11.3 Clear speech habits (extra vowels, added y/w,
+double letters, sound swaps) and 11.4 Rhythm and tune (weak forms, sentence stress and intonation). 24 questions per
+lesson; an MCQ's 5th item is read aloud by a Listen button. One-word typed answers ignore capitals and full stops.
+Run: python3 scripts/practice/english-usage/batch23.py"""
+import os, sys
+os.environ["BANK_COURSE"] = "english-usage"
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, ".."))
+sys.path.insert(0, HERE)
+from bank import build
+from batch1 import C
+from batch3 import pair
+
+S = "Listen. How many syllables does this word have?"
+L = "Listen. Which word do you hear?"
+W = "This learner writes the way they speak. Type the correct word:"
+
+VOWELS = pair("extra-vowels",
+  [("street", S, ("1", "Yes: *street*, no vowel before *st*."), [("2", "No extra vowel: not *is-treet*."), ("3", "Too many."), ("4", "Too many.")], "street"),
+   ("speak", S, ("1", "Yes."), [("2", "Not *is-peak*."), ("3", "Too many."), ("0", "Every word has at least one.")], "speak"),
+   ("student", S, ("2", "Yes: *stu-dent*."), [("3", "Not *is-tu-dent*."), ("1", "Two."), ("4", "Too many.")], "student"),
+   ("desk", "Which is the right way to say *desk*?", ("one syllable, stopping on the k", "Yes."), [("desk-u, two syllables", "No *-u* at the end."), ("e-desk, two syllables", "No vowel at the start."), ("de-sek, two syllables", "No vowel inside.")]),
+   ("sport", S, ("1", "Yes: *sport*."), [("2", "Not *e-sport*."), ("3", "Too many."), ("4", "Too many.")], "sport"),
+   ("why", "Why do some speakers say *is-school*?", ("Their first language rarely starts words with two consonants.", "Yes."), [("English spelling has a hidden i.", "There's no i."), ("It's the British way.", "No."), ("It sounds more polite.", "No.")])],
+  [("tap-e1", "Tap the word a learner might start with an extra vowel.", "Let's meet at the bus [stop].", "Not *is-top*: go straight into *st*."),
+   ("tap-e2", "Tap the word a learner might end with an extra *-u*.", "I left my [book] at home.", "Not *book-u*."),
+   ("tap-a1", "Tap the two words that start with s + consonant.", "The [students] waited at the [station].", "*st-*: no vowel first."),
+   ("tap-a2", "Tap the word with one syllable.", "Please [speak] slowly in the interview.", "*speak* = 1."),
+   ("tap-d1", "Tap the three words that start with s + consonant.", "The [small] [school] is on the main [street].", "sm-, sch-, st-."),
+   ("tap-d2", "Tap the word with two syllables.", "The [station] is near the bus stop.", "*sta-tion*.")],
+  [("sort-e", "How many syllables?", ["1", "2"], [("bus", 0), ("station", 1), ("school", 0)], "No extra vowels."),
+   ("sort-a", "How many syllables?", ["1", "2"], [("street", 0), ("student", 1), ("speak", 0), ("smiling", 1)], "No vowel before s + consonant."),
+   ("sort-d", "Starts with s + consonant?", ["yes", "no"], [("snack", 0), ("seat", 1), ("sport", 0), ("sun", 1)], "sn-, sp- are clusters; se-, su- aren't.")],
+  [("fix-e1", f"{W} *iskool*", "school", "*school*."),
+   ("fix-e2", f"{W} *bus-u*", "bus", "*bus*."),
+   ("fix-a1", f"{W} *estation*", "station", "*station*."),
+   ("fix-a2", f"{W} *ispeak*", "speak", "*speak*."),
+   ("fix-d1", f"{W} *isteet*", "street", "*street*: no vowel, and the r stays."),
+   ("fix-d2", f"{W} *desku*", "desk", "*desk*.")],
+  [("short-e", 2, "What extra vowels do some learners add, and where? [2]", "A vowel before s + consonant at the start, like is-school or e-station.\nA vowel after the last consonant, like book-u or bus-u."),
+   ("short-a", 2, "How can you check you haven't added a vowel? [2]", "Tap once for each syllable as you say the word.\nIf you tap more than the dictionary shows, a vowel has crept in."),
+   ("short-d", 3, "Explain how to say *school* and *book* without extra vowels. [3]", "For school, hiss the s first, then go straight into the word.\nFor book, stop cleanly on the last sound.\nDon't open into a vowel at the end.")])
+
+GLIDES = pair("added-glides",
+  [("year", L, ("year", "Yes: a y sound."), [("ear", "*ear* has no y."), ("here", "That starts with h."), ("near", "That starts with n.")], "year"),
+   ("ear2", L, ("ear", "Yes: no y."), [("year", "*year* starts with y."), ("air", "A different vowel."), ("hear", "That starts with h.")], "ear"),
+   ("yeast", L, ("yeast", "Yes: y."), [("east", "*east* has no y."), ("least", "That starts with l."), ("feast", "That starts with f.")], "yeast"),
+   ("open", "Which is the right way to start *open*?", ("with the o sound straight away", "Yes."), [("with a w: wopen", "No *w*."), ("with a y: yopen", "No *y*."), ("with an h: hopen", "No *h*.")]),
+   ("one", "Which word really does start with a w sound?", ("one", "Yes: *one* = wun."), [("only", "No w."), ("open", "No w."), ("old", "No w.")]),
+   ("every", "Which is the right way to say *every*?", ("starting with the e sound", "Yes."), [("starting with a y: yevery", "No *y*."), ("starting with a w: wevery", "No *w*."), ("starting with an h: hevery", "No *h*.")])],
+  [("tap-e1", "Tap the word a learner might start with a y.", "I wake up at [eight].", "Not *yeight*."),
+   ("tap-e2", "Tap the word a learner might start with a w.", "Please [open] the window.", "Not *wopen*."),
+   ("tap-a1", "Tap the word that really starts with a y sound.", "Next [year] I'll go to Europe.", "*year*: a real y."),
+   ("tap-a2", "Tap the word that really starts with a w sound.", "I have [one] brother.", "*one* = wun."),
+   ("tap-d1", "Tap the two words a learner might start with a y.", "[Every] [evening] I walk.", "No *y*."),
+   ("tap-d2", "Tap the two words a learner might start with a w.", "The [old] shop is [only] open on Sunday.", "No *w*.")],
+  [("sort-e", "Vowel start or y / w start?", ["vowel", "y or w"], [("egg", 0), ("yes", 1), ("old", 0)], "egg, old start with vowels."),
+   ("sort-a", "Vowel start or y / w start?", ["vowel", "y or w"], [("ear", 0), ("year", 1), ("east", 0), ("one", 1)], "year, one start with y / w."),
+   ("sort-d", "Same word or different words?", ["different words", "same word"], [("ear / year", 0), ("east / yeast", 0), ("open / wopen (a habit)", 1)], "ear/year and east/yeast are different words.")],
+  [("fix-e1", f"{W} *yevery*", "every", "*every*."),
+   ("fix-e2", f"{W} *wonly*", "only", "*only*."),
+   ("fix-a1", f"{W} *yeight*", "eight", "*eight*."),
+   ("fix-a2", f"{W} *wopen*", "open", "*open*."),
+   ("fix-d1", f"{W} *yend*", "end", "*end*."),
+   ("fix-d2", f"{W} *wold*", "old", "*old*.")],
+  [("short-e", 2, "What do some learners add before *every* and *only*? [2]", "A y sound before e words: yevery.\nA w sound before o words: wonly."),
+   ("short-a", 2, "Why does adding a y sometimes change the word? [2]", "Some words differ only by a y at the start.\nFor example, ear and year, or east and yeast."),
+   ("short-d", 3, "How do you start a vowel word cleanly? [3]", "Put your mouth into the vowel shape first.\nThen start your voice, with no y or w glide.\nSlow down on common words like every, only and eight.")])
+
+DOUBLE = pair("double-letters",
+  [("happy", "How is the *pp* in *happy* said?", ("one short p", "Yes."), [("a long, held p", "That's the doubled-consonant habit."), ("two separate p sounds", "No."), ("a b sound", "No.")]),
+   ("success", "How is the *cc* in *success* said?", ("two sounds: k and s", "Yes: suk-SES."), [("one k", "Then it sounds like *su-kes*."), ("one s", "No."), ("a long k", "No.")]),
+   ("summer", L, ("summer", "Yes: one short m."), [("simmer", "Different vowel."), ("summary", "That has three syllables."), ("sum", "One syllable.")], "summer"),
+   ("account", "Which is right for *account*?", ("a-COUNT, one short k", "Yes."), [("ak-COUNT with a long k", "Too heavy."), ("AC-count, stress first", "Stress is on *count*."), ("a-co-unt, three syllables", "Two.")]),
+   ("across", "When can the same sound be held a little longer?", ("across two words, like bad dog", "Yes."), [("inside little", "One short t."), ("inside coffee", "One short f."), ("inside letter", "One short t.")]),
+   ("accident", "How is *accident* said?", ("AK-si-dent", "Yes: cc before i is k + s."), [("A-ki-dent", "Missing the s."), ("A-si-dent", "Missing the k."), ("ak-KI-dent", "Wrong stress.")])],
+  [("tap-e1", "Tap the word whose double letters make two different sounds.", "Thanks, I [accept] your offer.", "*accept* = ak-sept."),
+   ("tap-e2", "Tap the word with a double letter said as one short sound.", "Would you like some [coffee]?", "*coffee* = one f."),
+   ("tap-a1", "Tap the word whose cc makes two sounds.", "The event was a big [success].", "*success* = suk-ses."),
+   ("tap-a2", "Tap the two words with double letters said as one sound.", "My [little] sister wrote a [letter].", "One short t each."),
+   ("tap-d1", "Tap the word where cc is said as one k sound.", "I opened an [account] after the accident.", "*account* = a-count."),
+   ("tap-d2", "Tap the word where two sounds really meet across words.", "That was a bad [dog], not a good one.", "*bad dog*: the d is held a little.")],
+  [("sort-e", "One sound or two?", ["one short sound", "two sounds"], [("apple (pp)", 0), ("accept (cc)", 1), ("dinner (nn)", 0)], "cc before e = k + s."),
+   ("sort-a", "One sound or two?", ["one short sound", "two sounds"], [("village (ll)", 0), ("success (cc)", 1), ("office (ff)", 0), ("accident (cc)", 1)], "cc before e / i = k + s."),
+   ("sort-d", "Held a little longer, or not?", ["held a little", "one short sound"], [("bad dog", 0), ("little", 1), ("black car", 0), ("summer", 1)], "Only across words.")],
+  [("fix-e1", f"{W} *cofee*", "coffee", "*coffee*: spelt ff, said as one f."),
+   ("fix-e2", f"{W} *hapy*", "happy", "*happy*."),
+   ("fix-a1", f"{W} *aksept*", "accept", "*accept*."),
+   ("fix-a2", f"{W} *suksess*", "success", "*success*."),
+   ("fix-d1", f"{W} *akount*", "account", "*account*."),
+   ("fix-d2", f"{W} *aksident*", "accident", "*accident*.")],
+  [("short-e", 2, "How are double letters in *little* and *coffee* said? [2]", "As one short sound, not a long held one.\nSay them as if spelt with one letter: litle, cofee."),
+   ("short-a", 2, "When does *cc* make two sounds? Give an example. [2]", "Before e or i, cc is a k sound and an s sound.\nFor example: accept, success, accident."),
+   ("short-d", 3, "Why do some learners say double letters too long, and why does it matter? [3]", "In Malayalam and some other languages, doubled consonants are held longer.\nCarried into English, it makes words sound heavy.\nIt also slows the rhythm of speech.")])
+
+SWAPS = pair("sound-swaps",
+  [("zoo", L, ("zoo", "Yes: a buzzing z."), [("sue", "*sue* starts with s."), ("Jew", "That starts with j."), ("shoe", "That starts with sh.")], "zoo"),
+   ("fine", L, ("fine", "Yes: f."), [("pine", "*pine*: lips together, p."), ("vine", "That starts with v."), ("line", "That starts with l.")], "fine"),
+   ("seat", L, ("seat", "Yes: s."), [("sheet", "*sheet* starts with sh."), ("feet", "That starts with f."), ("cheat", "That starts with ch.")], "seat"),
+   ("z", "How do you make a z sound?", ("Make an s, then switch your voice on.", "Yes: it buzzes."), [("Make a j sound.", "That's a different sound."), ("Close your lips.", "That's p or b."), ("Put your tongue between your teeth.", "That's th.")]),
+   ("f", "How do you make an f sound?", ("Top teeth on the bottom lip, then blow.", "Yes."), [("Both lips together, then open.", "That's p."), ("Round your lips.", "That's w."), ("Tongue on the ridge behind the teeth.", "That's t or d.")]),
+   ("ph", "*phone* starts with which sound?", ("f", "Yes: ph = f."), [("p", "No."), ("p and h", "No."), ("v", "No.")])],
+  [("tap-e1", "Tap the word that starts with a z sound.", "The number is [zero].", "z: a buzzing s."),
+   ("tap-e2", "Tap the word that starts with an f sound, spelt ph.", "Please send a [photo].", "ph = f."),
+   ("tap-a1", "Tap the two words with a z sound (spelt s).", "She [is] very [busy] today.", "*is* = iz; *busy* = bizy."),
+   ("tap-a2", "Tap the word that starts with sh.", "I need a clean [sheet] for the bed.", "sh, not s."),
+   ("tap-d1", "Tap the three words with an f sound.", "My [friend] left his [phone] at the [office].", "f, ph, ff."),
+   ("tap-d2", "Tap the two words with a z sound.", "It's [easy] to find the [zoo].", "*easy* = eezy; *zoo*.")],
+  [("sort-e", "z or s sound?", ["z", "s"], [("zoo", 0), ("sun", 1), ("zip", 0)], "z buzzes."),
+   ("sort-a", "f or p sound at the start?", ["f", "p"], [("fan", 0), ("pan", 1), ("phone", 0), ("pine", 1)], "ph = f."),
+   ("sort-d", "Which sound?", ["z", "f", "sh"], [("busy (s)", 0), ("coffee (ff)", 1), ("sugar (s)", 2), ("is (s)", 0)], "*sugar* starts with sh.")],
+  [("fix-e1", f"{W} *jero*", "zero", "*zero*."),
+   ("fix-e2", f"{W} *pan* (the machine that cools the room)", "fan", "*fan*."),
+   ("fix-a1", f"{W} *kopi*", "coffee", "*coffee*."),
+   ("fix-a2", f"{W} *seet* (for the bed)", "sheet", "*sheet*."),
+   ("fix-d1", f"{W} *ijy* (not difficult)", "easy", "*easy*."),
+   ("fix-d2", f"{W} *offis*", "office", "*office*.")],
+  [("short-e", 2, "How do you make z and f sounds? [2]", "Z is an s with your voice on, so it buzzes.\nF is top teeth on the bottom lip, then blow."),
+   ("short-a", 2, "Why record yourself saying sound pairs? [2]", "Most people swap only one or two sounds.\nRecording shows which ones you need to practise."),
+   ("short-d", 3, "Describe how English t and d are made, and how they differ from a hard Indian t. [3]", "The tip of the tongue lightly taps the ridge just behind the top teeth.\nThe Indian hard t curls the tongue back and sounds heavy.\nKeep English t and d light: time, today, don't.")])
+
+WEAK = pair("weak-forms",
+  [("cup", "In *a cup of tea*, which words are strong?", ("cup, tea", "Yes."), [("a, of", "Those are weak."), ("all four equally", "Sounds stiff."), ("a, cup", "*a* is weak.")]),
+   ("schwa", "The schwa is:", ("a short, lazy uh sound", "Yes."), [("a long ee sound", "No."), ("a silent letter", "No."), ("a stressed vowel", "Opposite.")]),
+   ("cant", "Listen. Which sentence do you hear?", ("I can't come today.", "Yes: *can't* is strong and clear."), [("I can come today.", "*can* would be weak and short."), ("I come today.", "There's a *can't*."), ("I can come to stay.", "Different words.")], "I can't come today."),
+   ("go", "In *I want to go to Kochi*, how is *to* usually said?", ("weak: tə", "Yes."), [("strong: TOO", "Only when stressed."), ("not at all", "It's said, weakly."), ("like two", "Strong, not here.")]),
+   ("end", "When is a small word like *at* strong?", ("at the end of a sentence: What are you looking at?", "Yes."), [("always", "Usually weak."), ("never", "At the end it's strong."), ("only in writing", "No.")]),
+   ("banana", "Where are the schwas in *banana*?", ("the first and last a: bə-NA-nə", "Yes."), [("the middle a", "That's the strong one."), ("none", "Two."), ("all three", "The middle one is strong.")])],
+  [("tap-e1", "Tap the two strong words.", "a [glass] of [water]", "ə GLASS əv WATER."),
+   ("tap-e2", "Tap the two strong words.", "[bread] and [butter]", "*and* is weak."),
+   ("tap-a1", "Tap the three strong words.", "I [want] to [go] to [Kochi].", "*to* is weak."),
+   ("tap-a2", "Tap the word that is always strong.", "I can swim, but I [can't] dive.", "*can't* is always strong."),
+   ("tap-d1", "Tap the small word that is strong here.", "What are you looking [at]?", "At the end, it's strong."),
+   ("tap-d2", "Tap the three strong words.", "The [bus] was [late] for [work].", "The, was, for are weak.")],
+  [("sort-e", "Usually strong or weak?", ["strong", "weak"], [("tea", 0), ("a", 1), ("Kochi", 0)], "Content words strong."),
+   ("sort-a", "Usually strong or weak?", ["strong", "weak"], [("go", 0), ("to", 1), ("market", 0), ("and", 1)], "Grammar words weak."),
+   ("sort-d", "can: weak or strong?", ["weak (kən)", "strong (CAN)"], [("I can swim.", 0), ("Yes, I CAN! (someone doubted it)", 1), ("Can you help?", 0)], "Strong only when stressed or at the end.")],
+  [("fix-e1", "How many strong words in *a cup of tea*? Type the number.", ["2", "two"], "*cup*, *tea*."),
+   ("fix-e2", "Type the strong word in *for me*.", "me", "*for* is weak."),
+   ("fix-a1", "How many strong words in *I want to go to Kochi*? Type the number.", ["3", "three"], "want, go, Kochi."),
+   ("fix-a2", "Type the word that is always strong: *can* or *can't*?", "can't", "*can't*."),
+   ("fix-d1", "How many syllables have a schwa in *banana*? Type the number.", ["2", "two"], "bə-NA-nə."),
+   ("fix-d2", "Type the strong word in *a lot of rice* that names the food.", "rice", "*rice* is strong.")],
+  [("short-e", 2, "What are weak forms? Give an example. [2]", "Small grammar words said short and soft, usually with the schwa.\nFor example: a cup of tea sounds like ə CUP ə TEA."),
+   ("short-a", 2, "Why does saying every word fully sound stiff in English? [2]", "English stresses the important words and shortens the small ones.\nIf every word is equal, listeners can't find the important words."),
+   ("short-d", 3, "How do listeners tell *can* from *can't*? [3]", "Can is usually weak and short: kən.\nCan't is always strong and clear.\nSo the strong vowel tells listeners it's can't.")])
+
+TUNE = pair("stress-tune",
+  [("i", "*I said Monday*, stressing *I*, means:", ("not someone else", "Yes."), [("not Tuesday", "That's stress on *Monday*."), ("I did say it", "That's stress on *said*."), ("nothing special", "Stress changes meaning.")]),
+   ("rise", "Which usually rises at the end?", ("Are you free tomorrow?", "Yes: a yes / no question."), [("Where are you going?", "Wh-questions fall."), ("I'm going home.", "Statements fall."), ("Please sit down.", "Usually falls.")]),
+   ("fall", "Listen. Does the voice go up or down at the end?", ("down: it's a statement", "Yes."), [("up: it's a yes / no question", "It's a statement."), ("flat", "It falls."), ("up and up", "No.")], "I finished the report yesterday."),
+   ("list", "The list tune is:", ("rise, rise, fall on the last item", "Yes."), [("fall on every item", "No."), ("rise on every item", "Then the list sounds unfinished."), ("flat all the way", "No.")]),
+   ("unsure", "Rising at the end of every statement makes you sound:", ("unsure", "Yes."), [("confident", "Opposite."), ("angry", "Not usually."), ("formal", "No.")]),
+   ("chunk", "Which is spoken in good chunks?", ("Last year / I moved to Kochi / for a new job.", "Yes."), [("Last / year I moved / to Kochi for a / new job.", "Breaks the meaning."), ("Lastyear Imovedto Kochiforanewjob.", "No pauses."), ("Last year I / moved to / Kochi for / a / new / job.", "Too many breaks.")])],
+  [("tap-e1", "Tap the word to stress: you're correcting the place.", "No, I live in [Kochi], not Kollam.", "Stress the correction."),
+   ("tap-e2", "Tap the word to stress: you're correcting who.", "[I] made the booking, not Ravi.", "Stress *I*."),
+   ("tap-a1", "Tap the word to stress: you're correcting the time.", "The train leaves at [seven], not eight.", "Stress *seven*."),
+   ("tap-a2", "Tap the item where the voice falls in this list.", "We need rice, oil and [onions].", "Fall on the last item."),
+   ("tap-d1", "Tap the word to stress: someone said you didn't send it.", "I [did] send the email.", "Stress *did*."),
+   ("tap-d2", "Tap the word to stress: the colour is the new information.", "I'd like the [blue] one, please.", "Stress *blue*.")],
+  [("sort-e", "Falling or rising at the end?", ["falling", "rising"], [("I'm tired.", 0), ("Are you ready?", 1), ("What's your name?", 0)], "Statements and wh-questions fall."),
+   ("sort-a", "Falling or rising at the end?", ["falling", "rising"], [("Where do you work?", 0), ("Do you work here?", 1), ("I work in Kochi.", 0), ("Is it far?", 1)], "Yes / no questions rise."),
+   ("sort-d", "What does the stress on the capital word mean?", ["not Tuesday", "not someone else", "I did say it"], [("I said MONday.", 0), ("I said Monday.", 2), ("I SAID Monday.", 2), ("I said Monday, not Asha.", 1)], "Moving the stress changes the meaning.")],
+  [("fix-e1", "Type the word to stress: *We meet on Friday* (someone said Thursday).", "Friday", "The correction."),
+   ("fix-e2", "Type the word to stress: *She called me* (not him).", "me", "The correction."),
+   ("fix-a1", "Type up or down: does *Are you coming?* usually rise or fall at the end?", ["up", "rise", "rises"], "Yes / no questions rise."),
+   ("fix-a2", "Type up or down: does *Where are you?* usually rise or fall at the end?", ["down", "fall", "falls"], "Wh-questions fall."),
+   ("fix-d1", "Type the word to stress: *I'll pay* (you, not your friend, will pay).", "I", "Stress *I*."),
+   ("fix-d2", "Type the word to stress: *Take the red bag* (not the black one).", "red", "The colour is the contrast.")],
+  [("short-e", 2, "How do you stress a word in a sentence? [2]", "Say it a little longer, louder and higher.\nUsually it's the new or most important word."),
+   ("short-a", 2, "Which kinds of sentence fall at the end, and which rise? [2]", "Statements and wh-questions usually fall.\nYes or no questions usually rise."),
+   ("short-d", 3, "Why should statements fall in an interview, and what are chunks? [3]", "Rising at the end of every statement sounds unsure.\nA clear fall sounds confident.\nChunks are short groups of meaning with a tiny pause between them.")])
+
+for q in VOWELS + GLIDES + DOUBLE + SWAPS + WEAK + TUNE:  # one-word answers: capitals and full stops don't matter
+    if q["kind"] == "typed" and not any(" " in a for a in q["fields"][0]["answers"]):
+        for f in q["fields"]: f["format"] = "text"
+
+if __name__ == "__main__":
+    build(C, "clear-sounds", VOWELS + GLIDES + DOUBLE + SWAPS)
+    build(C, "rhythm-tune", WEAK + TUNE)

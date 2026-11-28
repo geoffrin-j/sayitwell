@@ -1,0 +1,161 @@
+"""Say It Well, twenty-eighth batch (Unit 23, Writing for real life): 23.2 Everyday writing tasks (leave
+requests, a complaint email, a short bio, a CV, a cover letter). 24 questions per lesson; two of the six "fix"
+questions are put-the-words-in-order. Run: python3 scripts/practice/english-usage/batch28.py"""
+import os, sys
+os.environ["BANK_COURSE"] = "english-usage"
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, ".."))
+sys.path.insert(0, HERE)
+from bank import build
+from batch1 import C
+from batch17 import with_orders, O
+
+X = ("x", "x", "x", "x")
+
+LEAVE = with_orders("leave-requests",
+  [("four", "What four things does a manager need in a leave request?", ("what you want, the dates, a short reason, who covers your work", "Yes."), [("your whole family story", "One short line is enough."), ("only the dates", "Also the reason and cover."), ("an apology and a promise", "Not needed.")]),
+   ("subject", "Best subject line for a leave email?", ("Leave request: Mon 9 – Wed 11 June", "Yes: clear, with dates."), [("Request", "Too vague."), ("Kindly read", "Says nothing."), ("URGENT!!!", "Shouting.")]),
+   ("greet", "Which greeting fits a modern office email to your manager, Rahul Menon?", ("Dear Rahul, (or Dear Mr Menon,)", "Yes."), [("Respected Sir,", "Old-fashioned."), ("To the Honourable Manager,", "Old-fashioned."), ("Hey bro,", "Too casual.")]),
+   ("reason", "How long should the reason be?", ("one short line", "Yes."), [("a full paragraph", "Too long."), ("leave it out completely", "A short reason helps."), ("as long as possible", "No.")]),
+   ("sick", "You wake up with a fever. When should you send the sick-leave message?", ("early, before the working day starts", "Yes."), [("after lunch", "Too late."), ("the next day", "Too late."), ("only if asked", "Tell them early.")]),
+   ("close", "Best closing line?", ("Please let me know if this is OK.", "Yes."), [("Kindly grant me leave and oblige.", "Old-fashioned."), ("I will take leave anyway.", "Rude."), ("Thanking you, yours obediently.", "Old-fashioned.")])],
+  [("tap-e1", "Tap the old-fashioned greeting.", "[Respected Sir], I'd like to request leave on Friday.", "*Dear Mr …,*"),
+   ("tap-e2", "Tap the dates.", "I'd like to request leave [from Monday, 2 June to Tuesday, 3 June].", "The dates, with days."),
+   ("tap-a1", "Tap the old phrase.", "[I beg to state that] I need leave on Monday.", "*I'd like to request leave…*"),
+   ("tap-a2", "Tap the cover.", "I'll be away on Thursday. [Joseph will handle the client calls.]", "Who covers your work."),
+   ("tap-d1", "Tap the wrong verb form.", "I can't come today because [I am suffering from] fever.", "*I have a fever.*"),
+   ("tap-d2", "Tap the part that should come first.", "My cousin's wedding is in Kannur and the whole family is going. [I'd like to request leave on Friday, 7 March.]", "The request first.")],
+  [("sort-e", "Modern or old-fashioned?", ["modern", "old-fashioned"], [("Dear Ms Rao,", 0), ("Respected Madam,", 1), ("Kind regards,", 0)], "Modern office forms."),
+   ("sort-a", "Which part of a leave email?", ["request", "reason", "cover"], [("Could I take Friday off?", 0), ("My son has a school event.", 1), ("Manu will answer my emails.", 2)], "Request, reason, cover."),
+   ("sort-d", "Keep or cut?", ["keep", "cut"], [("I'd like to request leave on Monday, 5 May.", 0), ("I beg to state that I am in need of leave.", 1), ("Shalini will handle my calls.", 0), ("Kindly grant me leave and oblige.", 1)], "Keep facts; cut old forms.")],
+  [("fix-e1", "Correct the sentence and type it: *I am suffering from fever.*", ["I have a fever.", "I've got a fever.", "I have fever.", "I'm unwell with a fever."], "*I have a fever.*"),
+   X,
+   ("fix-a1", "Make it modern and type it: *Kindly grant me leave on Friday.*", ["Could I take leave on Friday?", "I'd like to request leave on Friday.", "I would like to request leave on Friday.", "Could I take Friday off?", "May I take leave on Friday?", "Could I have leave on Friday?"], "Ask directly and politely."),
+   ("fix-a2", "Make it modern and type it: *Thanking you in anticipation.*", ["Thank you.", "Thank you for your help.", "Thanks in advance.", "Thank you in advance.", "Thank you for considering my request.", "Thank you very much."], "*Thank you.* then *Kind regards,*"),
+   X,
+   ("fix-d2", "Add the days and type it: *I'd like leave from 2 June to 4 June.* (2 June is a Monday)", ["I'd like leave from Monday, 2 June to Wednesday, 4 June.", "I'd like leave from Monday 2 June to Wednesday 4 June.", "I would like leave from Monday, 2 June to Wednesday, 4 June."], "Days make mistakes easy to spot.")],
+  [("short-e", 2, "What should the first sentence of a leave email do? [2]", "Make the request clearly and politely.\nGive the exact dates with their days."),
+   ("short-a", 2, "Give two old forms to drop and what to use instead. [2]", "Respected Sir becomes Dear Mr Menon or Dear Rahul.\nKindly grant me leave becomes I'd like to request leave."),
+   ("short-d", 3, "Why should a leave email say who will cover your work? [3]", "The manager's main worry is the work while you're away.\nNaming the cover answers that worry at once.\nIt makes a quick yes much more likely.")],
+  [(1, "ord-e2", O, ["I'd like to request leave on Friday."], "The request."),
+   (4, "ord-d1", O, ["Ravi will handle my calls while I'm away."], "The cover.")])
+
+COMPLAIN = with_orders("complaint-email",
+  [("needs", "What four things does a complaint need?", ("the facts, the problem, what you want, and by when", "Yes."), [("anger, insults, caps and threats", "These get ignored."), ("only the problem", "Also what you want."), ("a long story", "Keep it clear.")]),
+   ("ref", "Why give the order or booking number?", ("so they can find your order quickly", "Yes."), [("to sound formal", "No: it's practical."), ("it's the law", "No."), ("to fill space", "No.")]),
+   ("unfortunately", "Which word introduces the problem politely?", ("Unfortunately", "Yes."), [("Shockingly", "Too strong."), ("Obviously", "Sounds rude."), ("Honestly", "Not needed.")]),
+   ("specific", "Which description of the problem is best?", ("The fridge stopped cooling on 3 May, five days after delivery.", "Yes: specific."), [("Your fridge is useless.", "Vague and rude."), ("Very bad product.", "Vague."), ("Big problem with fridge.", "Vague.")]),
+   ("deadline", "Which gives a clear deadline?", ("Please arrange a repair by Friday, 9 May.", "Yes."), [("Please do it soon.", "When?"), ("Do the needful.", "What, and when?"), ("Repair it whenever.", "No deadline.")]),
+   ("noreply", "No reply after a week. What should you do?", ("reply to your own email, give the reference and ask again with a date", "Yes."), [("write a new angry email in capitals", "Calm is stronger."), ("give up", "Follow up."), ("post insults online", "Not helpful.")])],
+  [("tap-e1", "Tap the order number.", "I'm writing about my order [No. 52310], which arrived on 4 May.", "The reference."),
+   ("tap-e2", "Tap what the customer wants.", "The kettle leaks. [I'd like a replacement] within a week.", "What you want."),
+   ("tap-a1", "Tap the deadline.", "Please refund the amount [by Friday, 16 May].", "By when."),
+   ("tap-a2", "Tap the proof.", "The box was crushed. [I've attached two photos.]", "Proof helps."),
+   ("tap-d1", "Tap what weakens the complaint.", "The fan is noisy. [THIS IS A FRAUD COMPANY!!!] Please send a technician.", "Shouting weakens it."),
+   ("tap-d2", "Tap the vague request.", "My bill is wrong by ₹600. [Do the needful.]", "Say what you want: *Please correct the bill.*")],
+  [("sort-e", "Calm or angry?", ["calm and firm", "angry"], [("I'm disappointed with the service.", 0), ("YOU ARE CHEATERS!!!", 1), ("Please reply by Monday.", 0)], "Calm gets results."),
+   ("sort-a", "Which part of a complaint?", ["facts", "problem", "what you want"], [("Booking ID 88120, 12 April", 0), ("The room had no hot water.", 1), ("I'd like a partial refund.", 2)], "Facts, problem, request."),
+   ("sort-d", "Specific or vague?", ["specific", "vague"], [("The screen went black after 3 days.", 0), ("It's a very bad product.", 1), ("I was charged ₹1,200 twice on 6 May.", 0), ("Your service is pathetic.", 1)], "Details get problems fixed.")],
+  [("fix-e1", "Type the polite word that introduces a problem: ___, the parcel was damaged.", ["Unfortunately"], "*Unfortunately*."),
+   X,
+   ("fix-a1", "Make it calm and type it: *THIS IS UNACCEPTABLE!!!*", ["This is not acceptable.", "This isn't acceptable.", "I'm disappointed with the service.", "I am disappointed with the service.", "This is unacceptable."], "No caps, no !!!"),
+   ("fix-a2", "Make it specific and type it: *Your product is useless.* (the mixer stopped working after four days)", ["The mixer stopped working after four days.", "The mixer stopped working after 4 days.", "Unfortunately, the mixer stopped working after four days."], "Say exactly what went wrong."),
+   X,
+   ("fix-d2", "Write a request with a deadline and type it (a refund, within seven days).", ["I'd like a full refund within seven days.", "I would like a full refund within seven days.", "I'd like a refund within seven days.", "I would like a refund within seven days.", "Please refund the amount within seven days.", "Please arrange a refund within seven days.", "Please refund me within seven days.", "I'd like a full refund within 7 days.", "I'd like a refund within 7 days.", "Please arrange a refund within 7 days."], "What, and by when.")],
+  [("short-e", 2, "Why is a calm complaint better than an angry one? [2]", "Angry emails with caps and insults are easy to ignore.\nClear, calm facts make the company act."),
+   ("short-a", 2, "What facts should the first paragraph of a complaint give? [2]", "What you bought or booked, and when.\nThe order, booking or bill number."),
+   ("short-d", 3, "Rewrite this complaint idea clearly: *Do the needful for my damaged TV.* Explain what's missing. [3]", "It doesn't say what the problem is or what you want.\nIt has no deadline and no reference number.\nSay: the TV screen is cracked; please replace it within seven days.")],
+  [(1, "ord-e2", O, ["I'd like a replacement within seven days."], "What you want, by when."),
+   (4, "ord-d1", O, ["I've attached a photo of the damage."], "Proof.")])
+
+BIO = with_orders("written-bio",
+  [("start", "Best first line in a message to a new team?", ("Hi everyone, I'm Arjun, and I've just joined the design team.", "Yes."), [("Myself Arjun from design.", "A translation habit."), ("I am Arjun only.", "Not natural."), ("Arjun here, myself.", "Not natural.")]),
+   ("fact", "Which line shows you're reliable?", ("I haven't missed a deadline in two years.", "Yes: a fact."), [("I am very reliable.", "Telling, not showing."), ("I am sincere.", "An adjective."), ("I am a good worker.", "Vague.")]),
+   ("third", "Where would you write a bio in the third person (*Asha Varghese teaches…*)?", ("an event programme", "Yes."), [("a message to your new team", "Use I."), ("a WhatsApp group hello", "Use I."), ("a chat with a colleague", "Use I.")]),
+   ("native", "Most natural?", ("I'm from Palakkad.", "Yes."), [("My native place is Palakkad.", "Translated."), ("My native is Palakkad.", "Not natural."), ("I am belonging to Palakkad.", "Not natural.")]),
+   ("length", "How long should a short bio for a team message be?", ("three or four sentences", "Yes."), [("one word", "Too short."), ("a full page", "Too long."), ("ten paragraphs", "Too long.")]),
+   ("end", "A friendly last line for a message to a new team?", ("I look forward to working with you all.", "Yes."), [("Kindly cooperate with me.", "Sounds odd."), ("Please obey me.", "No."), ("That's all about myself.", "Not natural.")])],
+  [("tap-e1", "Tap the translation habit.", "Hello all, [myself Rinu], the new accountant.", "*I'm Rinu*."),
+   ("tap-e2", "Tap the specific fact.", "I'm a teacher. [I've taught science for six years.] I enjoy it.", "A fact."),
+   ("tap-a1", "Tap the list of adjectives.", "I'm Sunil. [I am hard-working, sincere and dedicated.] I work in sales.", "Show with facts instead."),
+   ("tap-a2", "Tap the translated phrase.", "[My native place is] Thrissur, but I live in Kochi now.", "*I'm from Thrissur*."),
+   ("tap-d1", "Tap the wrong verb form.", "[I am having] four years' experience in banking.", "*I have*."),
+   ("tap-d2", "Tap the word that should change in a programme bio about Arun.", "Arun Mathew is a chef in Kochi. [I] have cooked for over 500 weddings.", "Third person: *He has…*")],
+  [("sort-e", "First person or third person?", ["I (first person)", "she / he (third person)"], [("message to a new team", 0), ("event programme", 1), ("course group hello", 0)], "Where the bio is used."),
+   ("sort-a", "Fact or adjective?", ["fact", "adjective"], [("I trained 20 volunteers.", 0), ("I am dynamic.", 1), ("I speak four languages.", 0), ("I am hard-working.", 1)], "Show, don't list."),
+   ("sort-d", "Which part of a bio?", ["who and what now", "specific fact", "interest or goal"], [("I'm Sana, a pharmacist in Kollam.", 0), ("I've managed the night counter for three years.", 1), ("I'm studying to become a clinical pharmacist.", 2)], "The parts of a bio.")],
+  [("fix-e1", "Correct the sentence and type it: *Myself Rahul.*", ["I'm Rahul.", "My name is Rahul.", "I am Rahul."], "*I'm Rahul*."),
+   X,
+   ("fix-a1", "Correct the sentence and type it: *My native place is Kannur.*", ["I'm from Kannur.", "I am from Kannur.", "I come from Kannur."], "*I'm from…*"),
+   ("fix-a2", "Correct the sentence and type it: *Presently I am working in Infopark.*", ["I work at Infopark.", "I work in Infopark.", "I'm currently working at Infopark.", "I'm currently working in Infopark.", "I currently work at Infopark.", "I currently work in Infopark.", "I am currently working at Infopark."], "*I work at…*"),
+   X,
+   ("fix-d2", "Change to the third person and type it: *I have worked as a nurse for ten years.* (Meena)", ["Meena has worked as a nurse for ten years.", "Meena has worked as a nurse for 10 years."], "Name first, then *has*.")],
+  [("short-e", 2, "What goes in a short bio? [2]", "Who you are and what you do now.\nOne or two specific facts, and an interest or goal."),
+   ("short-a", 2, "When do you use I, and when she or he, in a bio? [2]", "Use I in messages, profiles and course groups.\nUse your name and she or he in event programmes and websites."),
+   ("short-d", 3, "Improve this line and explain why: *I am hard-working, sincere and dedicated.* [3]", "Adjectives only tell the reader and can't be checked.\nA specific fact shows the same thing.\nFor example: I haven't missed a deadline in two years.")],
+  [(1, "ord-e2", O, ["I look forward to working with you all."], "A friendly end."),
+   (4, "ord-d1", O, ["I have five years' experience in sales."], "*I have … experience*.")])
+
+CV = with_orders("cv-writing",
+  [("order", "Which order is usual for a CV?", ("contact, profile, experience, education, skills", "Yes."), [("hobbies, education, contact", "Contact first."), ("declaration, father's name, education", "Leave those out."), ("skills, contact, profile", "Contact first.")]),
+   ("newest", "Which job goes first in the Experience section?", ("the newest one", "Yes."), [("the oldest one", "Newest first."), ("the shortest one", "No."), ("any of them", "Newest first.")]),
+   ("verb", "Which bullet starts best?", ("Managed a team of five.", "Yes: an action verb."), [("Responsible for a team.", "Weak start."), ("I was having a team.", "Not natural."), ("Team was there.", "Says nothing.")]),
+   ("leave", "Which should you leave out of a CV?", ("Declaration: I hereby declare that…", "Yes."), [("your email address", "Keep it."), ("your experience", "Keep it."), ("your skills", "Keep it.")]),
+   ("length", "How long should a CV be early in your career?", ("one page", "Yes."), [("five pages", "Too long."), ("half a line", "Too short."), ("as long as possible", "Shorter is better.")]),
+   ("tense", "You still work at your current job. Which bullet fits?", ("Manage billing for 80 customers a day.", "Yes: present tense for the current job."), [("Managed billing for 80 customers a day.", "Past tense is for past jobs."), ("Will manage billing.", "No."), ("Managing billing was done.", "Not natural.")])],
+  [("tap-e1", "Tap the action verb.", "• [Trained] eight new staff on the billing software.", "An action verb."),
+   ("tap-e2", "Tap the result.", "• Set up a new filing system, [cutting search time by half].", "The result."),
+   ("tap-a1", "Tap the weak start.", "• [Responsible for] stock and orders.", "Use an action verb."),
+   ("tap-a2", "Tap what to leave out.", "Phone: 94470 12345 · [Religion: Hindu] · Email: anu@example.com", "Not needed."),
+   ("tap-d1", "Tap the empty objective.", "[Objective: To work in a challenging environment for my growth.]", "Use a profile instead."),
+   ("tap-d2", "Tap the bullet with the wrong tense for a past job.", "Sales Assistant, 2019–2022: • Handled billing. • [Manage the counter.]", "Past job: *Managed*.")],
+  [("sort-e", "Keep or leave out?", ["keep", "leave out"], [("email address", 0), ("father's name", 1), ("skills", 0)], "Only what helps."),
+   ("sort-a", "Strong or weak bullet?", ["strong", "weak"], [("Reduced complaints by 40%.", 0), ("Responsible for complaints.", 1), ("Trained six new drivers.", 0), ("Did various works.", 1)], "Action verb + result."),
+   ("sort-d", "Which section?", ["profile", "experience", "skills"], [("Accountant with four years' experience in retail.", 0), ("Prepared monthly GST returns for 30 clients.", 1), ("Tally, Excel, Malayalam, English", 2)], "Sections of a CV.")],
+  [("fix-e1", "Type the CV section that comes right after contact details (one word).", ["Profile", "profile"], "A short profile."),
+   X,
+   ("fix-a1", "Rewrite with an action verb and type it: *Responsible for handling customer calls.* (start with *Handled*, add *about 60 a day*)", ["Handled about 60 customer calls a day.", "Handled about sixty customer calls a day.", "Handled customer calls, about 60 a day."], "Action verb + number."),
+   ("fix-a2", "Change to past tense for a past job and type it: *Manage the store's accounts.*", ["Managed the store's accounts."], "Past job, past tense."),
+   X,
+   ("fix-d2", "Add a result and type it: *Started a WhatsApp list for customers.* (it grew to 200 customers)", ["Started a WhatsApp list that grew to 200 customers.", "Set up a WhatsApp list that grew to 200 customers.", "Started a WhatsApp list for customers that grew to 200.", "Started a WhatsApp list for customers, which grew to 200."], "Add the result.")],
+  [("short-e", 2, "What are the main sections of a CV, in order? [2]", "Name and contact details, then a short profile.\nThen experience, education and skills, newest first."),
+   ("short-a", 2, "How do you make a CV bullet point strong? [2]", "Start it with an action verb like managed or trained.\nEnd with a result, using a number where you can."),
+   ("short-d", 3, "Name three things to leave out of a CV and say why. [3]", "Father's name, religion and date of birth are not needed.\nA declaration and an empty objective say nothing useful.\nThey take space and can invite bias.")],
+  [(1, "ord-e2", O, ["Managed a team of six sales staff."], "An action verb first."),
+   (4, "ord-d1", O, ["Reduced stock errors by 30% in six months."], "Action verb + result.")])
+
+COVER = with_orders("cover-letter",
+  [("first", "What should the first line of an application email do?", ("say which job you're applying for and where you saw it", "Yes."), [("describe your childhood", "No."), ("list your adjectives", "Facts later."), ("apologise for writing", "No.")]),
+   ("length", "How long should a cover letter be?", ("under 250 words", "Yes."), [("three pages", "Too long."), ("one line", "Too short."), ("as long as your CV", "Shorter.")]),
+   ("matchq", "The advert asks for *Excel skills*. Best answer?", ("I prepare weekly sales reports in Excel for 12 branches.", "Yes: a fact."), [("I am excellent in Excel.", "Telling, not showing."), ("I know computers.", "Vague."), ("Excel is easy.", "Says nothing.")]),
+   ("why", "Which line best explains why you want this company?", ("I've used your app for years and like how simple you keep it.", "Yes: honest and specific."), [("Your company is a good company.", "Vague."), ("I need any job.", "Not persuasive."), ("Because of salary only.", "Not a good reason to give.")]),
+   ("source", "Most natural way to say where you saw the job?", ("I saw the role advertised on your website.", "Yes."), [("I came to know about the vacancy through a reliable source.", "A template phrase."), ("By the grace of God I saw it.", "Not for a cover letter."), ("Somebody told the vacancy.", "Not natural.")]),
+   ("email", "Applying by email, where does the cover letter go?", ("in the body of the email", "Yes."), [("as a second attachment only", "Put it in the body."), ("nowhere", "It's needed."), ("in the subject line", "Too long.")])],
+  [("tap-e1", "Tap the job title.", "I'd like to apply for the [Junior Accountant] role advertised on Naukri.", "The job."),
+   ("tap-e2", "Tap where the job was seen.", "I'd like to apply for the Driver role [advertised in the Mathrubhumi].", "Where you saw it."),
+   ("tap-a1", "Tap the template phrase.", "[I am a dynamic and result-oriented person.] I have three years in sales.", "One fact instead."),
+   ("tap-a2", "Tap the fact that matches *good with customers*.", "[I handled about 70 customers a day at the counter.] I enjoy the work.", "A fact."),
+   ("tap-d1", "Tap the begging tone.", "I've attached my CV. [Please give me one chance, sir.]", "*I'd welcome the chance to discuss the role.*"),
+   ("tap-d2", "Tap the old template phrase.", "Thank you for your time. [Kindly consider my application favourably.]", "*Thank you for considering my application.*")],
+  [("sort-e", "Fact or template?", ["fact", "template"], [("I've driven heavy vehicles for eight years.", 0), ("I am hard-working and dynamic.", 1), ("I speak Tamil and Hindi.", 0)], "Facts persuade."),
+   ("sort-a", "Which paragraph?", ["the job", "why you fit", "close"], [("I'd like to apply for the Teacher role.", 0), ("I've taught Class 6–8 science for four years.", 1), ("I've attached my CV.", 2)], "The shape of the letter."),
+   ("sort-d", "Confident or weak close?", ["confident", "weak"], [("I'd welcome the chance to discuss the role.", 0), ("I assure you I will put my best efforts.", 1), ("Thank you for considering my application.", 0), ("Please give me a chance.", 1)], "Confident, not begging.")],
+  [("fix-e1", "Complete and type it: *I'd like to ___ for the Sales Executive role.*", ["I'd like to apply for the Sales Executive role."], "*apply for*."),
+   X,
+   ("fix-a1", "Make it modern and type it: *Kindly consider my application favourably.*", ["Thank you for considering my application.", "Thank you for considering my application!"], "*Thank you for considering…*"),
+   ("fix-a2", "Make it confident and type it: *I assure you that I will put my best efforts.*", ["I'd welcome the chance to discuss the role.", "I would welcome the chance to discuss the role.", "I'd welcome the chance to discuss the role with you.", "I would welcome the chance to discuss the role with you."], "A confident close."),
+   X,
+   ("fix-d2", "Make it direct and type it: *Herewith I am enclosing my resume for your kind perusal.*", ["I've attached my CV.", "I have attached my CV.", "Please find my CV attached.", "My CV is attached.", "I've attached my résumé.", "I have attached my résumé.", "I've attached my resume.", "I have attached my resume.", "I've attached my CV for you.", "I've attached my CV for your review."], "*I've attached my CV.*")],
+  [("short-e", 2, "What are the four parts of a cover letter? [2]", "The job and where you saw it, then why you fit.\nWhy this company, then a confident close."),
+   ("short-a", 2, "How do you show you fit the advert? [2]", "Pick the advert's two or three main needs.\nAnswer each one with a specific fact from your experience."),
+   ("short-d", 3, "Why should you avoid template phrases in a cover letter? Give an example. [3]", "Employers have read them thousands of times.\nThey say nothing about you, so they are skipped.\nFor example, I am dynamic and result-oriented.")],
+  [(1, "ord-e2", O, ["I've attached my CV for your review."], "Mention the CV."),
+   (4, "ord-d1", O, ["I'd welcome the chance to discuss the role."], "A confident close.")])
+
+TEXT = {"complaint-email.p-fix-e1", "cv-writing.p-fix-e1"}
+for q in LEAVE + COMPLAIN + BIO + CV + COVER:  # one-word answers: capitals and full stops don't matter
+    if q["id"] in TEXT:
+        for f in q["fields"]: f["format"] = "text"
+
+if __name__ == "__main__":
+    build(C, "writing-tasks", LEAVE + COMPLAIN + BIO + CV + COVER)

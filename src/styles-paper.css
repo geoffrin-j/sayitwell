@@ -1,0 +1,329 @@
+/* ---------- "Paper" look ----------
+   A second look for the whole site, switched on by data-look="paper" on <html>
+   (src/lib/theme.ts). Warm paper and soft, earthy subject colours instead of
+   bright white and saturated gradients: calmer for long study sessions.
+   Headings in a soft serif (Fraunces), everything else in Nunito Sans.
+   Only tokens and a few shapes change here; layouts stay in styles.css. */
+
+:root[data-look="paper"] {
+  --bg: #fbf4ec;
+  --bg-deep: #f5eadf;
+  --surface: #fffaf5;
+  --surface-2: #f6ece2;
+  --card: #fffaf5;
+  --ink: #26344a;
+  --text: #3a4558;
+  --muted: #6c7385;
+  --rule: rgba(38, 52, 74, 0.1);
+  --border: rgba(38, 52, 74, 0.15);
+  --glow-1: rgba(90, 92, 200, 0.12);
+  --glow-2: transparent;
+  /* Pages outside a course: the indigo from the middle of the site gradient. */
+  --accent: #5157c2;
+  --accent-soft: rgba(81, 87, 194, 0.1);
+  --grad: #26344a;
+  --grad-ink: #fffaf5;
+  /* The site's own blue-to-violet gradient (logo, home page), separate from subject colours. */
+  --grad-text: linear-gradient(90deg, #2f6fc4 0%, #6a55cf 55%, #8a52c8 100%);
+  --name-ink: #fffaf5;
+  --topbar: rgba(251, 244, 236, 0.9);
+  --good: #3f8458;
+  --good-bg: rgba(111, 165, 128, 0.16);
+  --bad: #bd4b45;
+  --bad-bg: rgba(212, 110, 104, 0.12);
+  --shadow: 0 1px 0 rgba(38, 52, 74, 0.04), 0 6px 18px rgba(120, 80, 50, 0.06);
+  /* The soft band behind the page heading: sage into blush. */
+  --band: linear-gradient(115deg, #e2eee5 0%, #f1ece3 50%, #f9e2dc 100%);
+  /* Small highlights (streak, chips on neutral pages). */
+  --gold: #d6952a;
+
+  --phy: #46699c;
+  --phy-2: #5f8bbd;
+  --phy-soft: rgba(95, 139, 189, 0.13);
+  --phy-grad: linear-gradient(120deg, #4c6fa3 0%, #6a92c2 100%);
+  --phy-glow: rgba(95, 139, 189, 0.14);
+  --chem: #7f5fae;
+  --chem-2: #a17cc4;
+  --chem-soft: rgba(161, 124, 196, 0.14);
+  --chem-grad: linear-gradient(120deg, #7d5fb0 0%, #a07cc4 100%);
+  --chem-glow: rgba(161, 124, 196, 0.14);
+  --cs: #3f7f5f;
+  --cs-2: #6fa585;
+  --cs-soft: rgba(111, 165, 133, 0.15);
+  --cs-grad: linear-gradient(120deg, #467f63 0%, #6c9f80 100%);
+  --cs-glow: rgba(111, 165, 133, 0.14);
+  --en: #b0505a;
+  --en-2: #cf7a5c;
+  --en-soft: rgba(194, 94, 88, 0.12);
+  --en-grad: linear-gradient(120deg, #b24f57 0%, #d07a5e 100%);
+  --en-glow: rgba(194, 94, 88, 0.14);
+
+  --font-serif: "Fraunces", "Iowan Old Style", "Palatino", Georgia, serif;
+  --font-display: "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+
+/* Dark: the same hues on deep navy (the light mode's text colour), never black;
+   text is warm off-white so it doesn't glare. */
+@media (prefers-color-scheme: dark) {
+  :root[data-look="paper"]:not([data-theme="light"]) {
+    --bg: #1a2131;
+    --bg-deep: #151b29;
+    --surface: #222b3e;
+    --surface-2: #29334a;
+    --card: #222b3e;
+    --ink: #f7eee5;
+    --text: #d9d4d0;
+    --muted: #a2a8b9;
+    --rule: rgba(247, 238, 229, 0.08);
+    --border: rgba(247, 238, 229, 0.14);
+    --glow-1: rgba(143, 162, 255, 0.12);
+    --accent: #9fa9ff;
+    --accent-soft: rgba(159, 169, 255, 0.14);
+    --grad: #f7eee5;
+    --grad-ink: #1a2131;
+    --topbar: rgba(26, 33, 49, 0.9);
+    --good: #8fd3a6;
+    --good-bg: rgba(143, 211, 166, 0.13);
+    --bad: #ff9d94;
+    --bad-bg: rgba(255, 157, 148, 0.13);
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    --band: linear-gradient(115deg, #1f3734 0%, #262c40 50%, #3b2a3a 100%);
+    --gold: #f2c066;
+    --grad-text: linear-gradient(90deg, #62b0ff 0%, #8fa2ff 50%, #b89cff 100%);
+    --phy: #9cbde6;
+    --phy-2: #8fd0e6;
+    --phy-soft: rgba(156, 189, 230, 0.14);
+    --phy-grad: linear-gradient(120deg, #3f659c 0%, #5683b8 100%);
+    --phy-glow: rgba(156, 189, 230, 0.14);
+    --chem: #c9adec;
+    --chem-2: #e8afd6;
+    --chem-soft: rgba(201, 173, 236, 0.14);
+    --chem-grad: linear-gradient(120deg, #6b4fa3 0%, #8c66b3 100%);
+    --chem-glow: rgba(201, 173, 236, 0.14);
+    --cs: #9fd6b6;
+    --cs-2: #c8e3a0;
+    --cs-soft: rgba(159, 214, 182, 0.14);
+    --cs-grad: linear-gradient(120deg, #34705a 0%, #4f8b6b 100%);
+    --cs-glow: rgba(159, 214, 182, 0.14);
+    --en: #f4a3a0;
+    --en-2: #f7c08f;
+    --en-soft: rgba(244, 163, 160, 0.14);
+    --en-grad: linear-gradient(120deg, #9c4452 0%, #b8644c 100%);
+    --en-glow: rgba(244, 163, 160, 0.14);
+    color-scheme: dark;
+  }
+}
+:root[data-look="paper"][data-theme="dark"] {
+  --bg: #1a2131;
+  --bg-deep: #151b29;
+  --surface: #222b3e;
+  --surface-2: #29334a;
+  --card: #222b3e;
+  --ink: #f7eee5;
+  --text: #d9d4d0;
+  --muted: #a2a8b9;
+  --rule: rgba(247, 238, 229, 0.08);
+  --border: rgba(247, 238, 229, 0.14);
+  --glow-1: rgba(143, 162, 255, 0.12);
+  --accent: #9fa9ff;
+  --accent-soft: rgba(159, 169, 255, 0.14);
+  --grad: #f7eee5;
+  --grad-ink: #1a2131;
+  --topbar: rgba(26, 33, 49, 0.9);
+  --good: #8fd3a6;
+  --good-bg: rgba(143, 211, 166, 0.13);
+  --bad: #ff9d94;
+  --bad-bg: rgba(255, 157, 148, 0.13);
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  --band: linear-gradient(115deg, #1f3734 0%, #262c40 50%, #3b2a3a 100%);
+  --gold: #f2c066;
+  --grad-text: linear-gradient(90deg, #62b0ff 0%, #8fa2ff 50%, #b89cff 100%);
+  --phy: #9cbde6;
+  --phy-2: #8fd0e6;
+  --phy-soft: rgba(156, 189, 230, 0.14);
+  --phy-grad: linear-gradient(120deg, #3f659c 0%, #5683b8 100%);
+  --phy-glow: rgba(156, 189, 230, 0.14);
+  --chem: #c9adec;
+  --chem-2: #e8afd6;
+  --chem-soft: rgba(201, 173, 236, 0.14);
+  --chem-grad: linear-gradient(120deg, #6b4fa3 0%, #8c66b3 100%);
+  --chem-glow: rgba(201, 173, 236, 0.14);
+  --cs: #9fd6b6;
+  --cs-2: #c8e3a0;
+  --cs-soft: rgba(159, 214, 182, 0.14);
+  --cs-grad: linear-gradient(120deg, #34705a 0%, #4f8b6b 100%);
+  --cs-glow: rgba(159, 214, 182, 0.14);
+  --en: #f4a3a0;
+  --en-2: #f7c08f;
+  --en-soft: rgba(244, 163, 160, 0.14);
+  --en-grad: linear-gradient(120deg, #9c4452 0%, #b8644c 100%);
+  --en-glow: rgba(244, 163, 160, 0.14);
+  color-scheme: dark;
+}
+
+/* Subject colours fill buttons with cream text in both themes. */
+[data-look="paper"] .subject-physics,
+[data-look="paper"] .subject-chemistry,
+[data-look="paper"] .subject-computer-science,
+[data-look="paper"] .subject-english {
+  --grad-ink: #faf7f0;
+}
+
+/* Flat paper: no glows or gradient wash. */
+[data-look="paper"] body {
+  background-image: none;
+  line-height: 1.72;
+}
+
+/* Serif headings. */
+[data-look="paper"] h1,
+[data-look="paper"] h2,
+[data-look="paper"] .hero-title,
+[data-look="paper"] .wordmark,
+[data-look="paper"] .name-term,
+[data-look="paper"] .course-card-title,
+[data-look="paper"] .cheatsheet h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  font-optical-sizing: auto;
+}
+[data-look="paper"] h3 {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+[data-look="paper"] .wordmark {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+[data-look="paper"] .grad-text {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: italic;
+  /* Room for the italic's last letter, which leans past the box. */
+  padding-right: 0.08em;
+}
+
+/* Small labels: quieter, less shouty capitals. */
+[data-look="paper"] .eyebrow,
+[data-look="paper"] .hero-kicker,
+[data-look="paper"] .chip,
+[data-look="paper"] .pill {
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+/* Buttons: rounded pills in sentence case, like the reference. */
+[data-look="paper"] .btn {
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-size: 0.95rem;
+  padding: 0.65rem 1.3rem;
+}
+[data-look="paper"] .btn-big {
+  padding: 0.9rem 1.7rem;
+}
+[data-look="paper"] .btn:hover:not(:disabled) {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+[data-look="paper"] .btn-quiet {
+  border-color: var(--border);
+  background: var(--card);
+}
+
+/* Cards and options: softer corners, almost no shadow. */
+[data-look="paper"] .course-card,
+[data-look="paper"] .option,
+[data-look="paper"] .stats {
+  border-radius: 20px;
+}
+[data-look="paper"] .option {
+  box-shadow: none;
+}
+[data-look="paper"] .course-card.is-soon {
+  border-style: dashed;
+  border-width: 1.5px;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* The name-it card: a solid subject colour with a dashed inner line, no glow. */
+[data-look="paper"] .name-card {
+  position: relative;
+  border: 0;
+  border-radius: 26px;
+  box-shadow: none;
+}
+[data-look="paper"] .name-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed color-mix(in srgb, var(--grad-ink) 35%, transparent);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+/* The page heading sits on a soft full-width band with a wavy lower edge. */
+[data-look="paper"] .hero {
+  position: relative;
+  isolation: isolate;
+}
+[data-look="paper"] .hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4rem calc(50% - 50vw) -1.5rem;
+  background: var(--band);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V18C1050 40 900 6 720 20S360 40 200 22 40 14 0 26Z'/%3E%3C/svg%3E")
+      bottom / 100% 40px no-repeat,
+    linear-gradient(#000, #000) top / 100% calc(100% - 39px) no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V18C1050 40 900 6 720 20S360 40 200 22 40 14 0 26Z'/%3E%3C/svg%3E")
+      bottom / 100% 40px no-repeat,
+    linear-gradient(#000, #000) top / 100% calc(100% - 39px) no-repeat;
+}
+[data-look="paper"] .hero-title {
+  max-width: 17ch;
+  hyphens: manual;
+}
+[data-look="paper"] .btn-big {
+  font-size: var(--step-0);
+}
+[data-look="paper"] .hero-sub {
+  color: var(--text);
+}
+[data-look="paper"] .hero + * {
+  margin-top: 1.5rem;
+}
+
+/* Top bar: the current page gets a soft pill instead of an underline. */
+[data-look="paper"] .topbar-links a {
+  border-radius: 999px;
+}
+[data-look="paper"] .topbar-links a.is-current {
+  text-decoration: none;
+  background: var(--accent-soft);
+}
+
+/* Dark only: a little glow so the colour pops on the night background. */
+@media (prefers-color-scheme: dark) {
+  :root[data-look="paper"]:not([data-theme="light"]) .name-card {
+    box-shadow: 0 14px 40px var(--glow-1);
+  }
+}
+:root[data-look="paper"][data-theme="dark"] .name-card {
+  box-shadow: 0 14px 40px var(--glow-1);
+}
+
+/* Course cards carry a faint tint of their subject, like pastel planner cards. */
+[data-look="paper"] .course-card:not(.is-soon) {
+  background: color-mix(in srgb, var(--accent) 6%, var(--card));
+}
+[data-look="paper"] .streak {
+  color: var(--gold);
+}

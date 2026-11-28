@@ -1,0 +1,141 @@
+/* ---------- The site's design: "Calm clinic" ----------
+   Chosen by the owner on 2026-11-11 from five previews. Calm off-white and deep green, an elegant serif
+   (Cormorant Garamond), squarer buttons and cards, a numbered process line. A token set over styles-site.css
+   plus shape rules, applied through data-design="clinic" on <html> (src/lib/theme.ts). */
+
+/* clinic: Norianvale reference: calm white and deep green, elegant thin serif, squarer cards, numbered process line. */
+:root[data-look="paper"][data-design="clinic"] {
+  --bg: #f5f5f2;
+  --bg-deep: #ecece7;
+  --surface: #ffffff;
+  --surface-2: #efefea;
+  --card: #ffffff;
+  --ink: #25302b;
+  --text: #4a5450;
+  --muted: #5f6864;
+  --rule: rgba(37,48,43,.1);
+  --border: rgba(37,48,43,.13);
+  --topbar: rgba(255,255,255,.94);
+  --shadow: 0 6px 20px rgba(37,48,43,.06);
+  --band: linear-gradient(115deg,#e7ece8 0%,#f3f3ef 100%);
+  --en: #4a6359;
+  --en-2: #6b8478;
+  --en-soft: rgba(74,99,89,.11);
+  --script: #4a6359;
+  --yellow: #4a6359;
+  --yellow-ink: #ffffff;
+  --yellow-soft: #e4ebe6;
+  --blue-soft: #e9ece9;
+  --blue-strong: #dde4df;
+  --peach-soft: #f1f1ec;
+  --cta-bg: #4a6359;
+  --cta-ink: #ffffff;
+  --book-a: #4a6359;
+  --book-b: #8aa196;
+  --en-grad: #4a6359;
+  --en-glow: rgba(74,99,89,.11);
+  --gold: #4a6359;
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-script: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-look="paper"][data-design="clinic"]:not([data-theme="light"]) {
+  --bg: #151a18;
+  --bg-deep: #111513;
+  --surface: #1e2522;
+  --surface-2: #252d29;
+  --card: #1e2522;
+  --ink: #eef1ee;
+  --text: #cfd6d2;
+  --muted: #9aa39f;
+  --rule: rgba(238,241,238,.08);
+  --border: rgba(238,241,238,.13);
+  --topbar: rgba(21,26,24,.94);
+  --shadow: 0 12px 30px rgba(0,0,0,.32);
+  --band: linear-gradient(115deg,#1c2622 0%,#181d1b 100%);
+  --en: #9cc0ae;
+  --en-2: #b7d3c4;
+  --en-soft: rgba(156,192,174,.14);
+  --script: #9cc0ae;
+  --yellow: #9cc0ae;
+  --yellow-ink: #151a18;
+  --yellow-soft: rgba(156,192,174,.15);
+  --blue-soft: #1f2925;
+  --blue-strong: #28342f;
+  --peach-soft: #222724;
+  --cta-bg: #24302b;
+  --cta-ink: #eef1ee;
+  --book-a: #4a6359;
+  --book-b: #6b8478;
+  --en-grad: #9cc0ae;
+  --en-glow: rgba(156,192,174,.14);
+  --gold: #9cc0ae;
+  }
+  :root[data-look="paper"][data-design="clinic"]:not([data-theme="light"]) .subject-english { --grad-ink: #151a18; }
+}
+:root[data-look="paper"][data-design="clinic"][data-theme="dark"] {
+  --bg: #151a18;
+  --bg-deep: #111513;
+  --surface: #1e2522;
+  --surface-2: #252d29;
+  --card: #1e2522;
+  --ink: #eef1ee;
+  --text: #cfd6d2;
+  --muted: #9aa39f;
+  --rule: rgba(238,241,238,.08);
+  --border: rgba(238,241,238,.13);
+  --topbar: rgba(21,26,24,.94);
+  --shadow: 0 12px 30px rgba(0,0,0,.32);
+  --band: linear-gradient(115deg,#1c2622 0%,#181d1b 100%);
+  --en: #9cc0ae;
+  --en-2: #b7d3c4;
+  --en-soft: rgba(156,192,174,.14);
+  --script: #9cc0ae;
+  --yellow: #9cc0ae;
+  --yellow-ink: #151a18;
+  --yellow-soft: rgba(156,192,174,.15);
+  --blue-soft: #1f2925;
+  --blue-strong: #28342f;
+  --peach-soft: #222724;
+  --cta-bg: #24302b;
+  --cta-ink: #eef1ee;
+  --book-a: #4a6359;
+  --book-b: #6b8478;
+  --en-grad: #9cc0ae;
+  --en-glow: rgba(156,192,174,.14);
+  --gold: #9cc0ae;
+}
+:root[data-look="paper"][data-design="clinic"][data-theme="dark"] .subject-english { --grad-ink: #151a18; }
+:root[data-look="paper"][data-design="clinic"] h1, :root[data-look="paper"][data-design="clinic"] h2, :root[data-look="paper"][data-design="clinic"] .hero-title { font-weight: 500; }
+
+:root[data-look="paper"][data-design="clinic"] h1, :root[data-look="paper"][data-design="clinic"] h2, :root[data-look="paper"][data-design="clinic"] .lp-title, :root[data-look="paper"][data-design="clinic"] .lp-h2 { font-weight: 500; letter-spacing: -.01em; }
+:root[data-look="paper"][data-design="clinic"] .lp-title { font-size: clamp(2.5rem, 8.5vw, 4.2rem); line-height: 1; }
+:root[data-look="paper"][data-design="clinic"] .lp-script { font-style: italic; font-size: 1em; font-weight: 500; line-height: inherit; }
+:root[data-look="paper"][data-design="clinic"] .lp-script::after { display: none; }
+:root[data-look="paper"][data-design="clinic"] .lp-tag { background: transparent; padding: 0; color: var(--muted); letter-spacing: .16em; text-transform: uppercase; font-size: .76rem; }
+/* Squarer, quieter shapes. */
+:root[data-look="paper"][data-design="clinic"] .lp-btn { border-radius: 6px; font-weight: 600; }
+:root[data-look="paper"][data-design="clinic"] .lp-btn-light { border-color: var(--border); }
+:root[data-look="paper"][data-design="clinic"] .lp-about-card, :root[data-look="paper"][data-design="clinic"] .lp-card, :root[data-look="paper"][data-design="clinic"] .lp-step, :root[data-look="paper"][data-design="clinic"] .lp-cta, :root[data-look="paper"][data-design="clinic"] .path-card { border-radius: 12px; }
+:root[data-look="paper"][data-design="clinic"] .lp-art { border-radius: 14px; background: linear-gradient(160deg, var(--blue-soft), var(--surface-2)); padding: 1rem; }
+:root[data-look="paper"][data-design="clinic"] .lp-blob, :root[data-look="paper"][data-design="clinic"] .lp-blob-2 { display: none; }
+:root[data-look="paper"][data-design="clinic"] .lp-note { font-family: "Cormorant Garamond", "Iowan Old Style", Georgia, serif; font-style: italic; }
+:root[data-look="paper"][data-design="clinic"] .lp-card { align-items: flex-start; text-align: left; background: var(--surface-2); border: 0; }
+:root[data-look="paper"][data-design="clinic"] .lp-card-peach, :root[data-look="paper"][data-design="clinic"] .lp-card-blue { background: var(--surface-2); }
+:root[data-look="paper"][data-design="clinic"] .lp-card:last-child { background: var(--en); color: var(--grad-ink); }
+:root[data-look="paper"][data-design="clinic"] .lp-card:last-child h3, :root[data-look="paper"][data-design="clinic"] .lp-card:last-child p, :root[data-look="paper"][data-design="clinic"] .lp-card:last-child .lp-explore { color: var(--grad-ink); }
+:root[data-look="paper"][data-design="clinic"] .lp-card h3 { font-family: "Cormorant Garamond", "Iowan Old Style", Georgia, serif; font-weight: 500; font-size: 1.4rem; }
+:root[data-look="paper"][data-design="clinic"] .lp-icon { background: transparent; border: 1.5px solid currentColor; border-radius: 10px; color: var(--en); }
+:root[data-look="paper"][data-design="clinic"] .lp-card:last-child .lp-icon { color: var(--grad-ink); }
+:root[data-look="paper"][data-design="clinic"] .lp-yellow { background: transparent; color: var(--en); }
+/* The three steps join up with a line, like a process. */
+@media (min-width: 760px) {
+  :root[data-look="paper"][data-design="clinic"] .lp-steps { position: relative; }
+  :root[data-look="paper"][data-design="clinic"] .lp-steps::before { content: ""; position: absolute; left: 8%; right: 8%; top: 2.55rem; height: 1px; background: var(--border); z-index: 0; }
+}
+:root[data-look="paper"][data-design="clinic"] .lp-step { position: relative; z-index: 1; flex-direction: column; align-items: center; text-align: center; background: transparent; border: 0; box-shadow: none; }
+:root[data-look="paper"][data-design="clinic"] .lp-step-n { width: 2.2rem; height: 2.2rem; font-size: 1rem; }
+:root[data-look="paper"][data-design="clinic"] .lp-step h3 { font-family: "Cormorant Garamond", "Iowan Old Style", Georgia, serif; font-weight: 500; font-size: 1.35rem; }
+:root[data-look="paper"][data-design="clinic"] .lp-cta-script { font-family: "Cormorant Garamond", "Iowan Old Style", Georgia, serif; font-style: italic; transform: none; color: var(--cta-ink); opacity: .85; }
+:root[data-look="paper"][data-design="clinic"] .lp-btn-yellow { background: var(--card); color: var(--ink); border-radius: 6px; }
+:root[data-look="paper"][data-design="clinic"] .word-day-word { font-family: "Cormorant Garamond", "Iowan Old Style", Georgia, serif; font-weight: 500; font-size: 2rem; }

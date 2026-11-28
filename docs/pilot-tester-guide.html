@@ -1,0 +1,207 @@
+<title>Your English Month</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+  /* Layout: one calm column, big readable steps, like the Say It Well site (deep green on off-white). */
+  :root {
+    --bg: #f5f5f2;
+    --card: #ffffff;
+    --ink: #1f2a26;
+    --muted: #5d6b65;
+    --accent: #2f5d4e;
+    --accent-soft: #e3ece7;
+    --line: #d9e0dc;
+    --display: "Cormorant Garamond", Georgia, serif;
+    --body: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151a18; --card: #1d2421; --ink: #e8eee9; --muted: #a8b6af; --accent: #9fd4b8; --accent-soft: #24332c; --line: #33403a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151a18; --card: #1d2421; --ink: #e8eee9; --muted: #a8b6af; --accent: #9fd4b8; --accent-soft: #24332c; --line: #33403a;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 18px/1.6 var(--body);
+  }
+  .wrap {
+    max-width: 38rem;
+    margin: 0 auto;
+    padding-block: 2rem 3rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid;
+    gap: 1.4rem;
+  }
+  .eyebrow {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0.2rem 0 0;
+    font: 700 2.4rem/1.1 var(--display);
+    text-wrap: balance;
+  }
+  h2 {
+    margin: 0;
+    font: 700 1.6rem/1.2 var(--display);
+    text-wrap: balance;
+  }
+  p { margin: 0; }
+  .lead { font-size: 1.1rem; }
+  section {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .card {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  .need {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  ol.steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+    counter-reset: step;
+  }
+  ol.steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2.2rem 1fr;
+    gap: 0.7rem;
+    align-items: start;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  ol.steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  ol.steps li > div { min-width: 0; }
+  strong { color: var(--ink); }
+  .say {
+    display: inline-block;
+    padding: 0.05rem 0.45rem;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .note { color: var(--muted); font-size: 0.95rem; }
+  .thanks {
+    padding: 1.1rem;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .thanks h2 { color: var(--bg); }
+</style>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Say It Well · Tester guide</p>
+    <h1>Your English month</h1>
+  </header>
+
+  <p class="lead">
+    Thank you for helping. For one month, you will use a free English website and tell us what works and what doesn't.
+    There are no marks and no tests of you. We are testing the website, not you.
+  </p>
+
+  <section>
+    <h2>What you need</h2>
+    <ul class="need">
+      <li>A phone with <strong>Chrome</strong>. Speaking practice works best in Chrome.</li>
+      <li><strong>About 20 minutes a day.</strong> Try for five days a week or more.</li>
+      <li>The website link. <strong>Your organiser will send it to you.</strong></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The first day</h2>
+    <ol class="steps">
+      <li><div>Open the link in Chrome. Tap <span class="say">Start learning</span>.</div></li>
+      <li><div>If you see <span class="say">Sign in</span>, make a free account. Then your progress is safe if you change phones.</div></li>
+      <li><div>Do the first lesson: <strong>Word order: I eat rice</strong>. Read the notes, then answer the questions.</div></li>
+      <li><div>Lessons open one by one. Finish one, and the next one opens. Everyone starts at the beginning.</div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Every day after that</h2>
+    <p>On the home page, tap <span class="say">Today's plan</span>. It has five short steps:</p>
+    <ol class="steps">
+      <li><div><strong>Review.</strong> Questions you got wrong before come back. Try them again.</div></li>
+      <li><div><strong>The next lesson.</strong> One lesson a day is enough.</div></li>
+      <li><div><strong>Speak for one minute.</strong> Tap <span class="say">Start talking</span>, allow the microphone, and talk about today's topic. Tap <span class="say">Stop</span> when you finish.</div></li>
+      <li><div><strong>Write three sentences</strong> about the same topic. Tap <span class="say">Check my writing</span>.</div></li>
+      <li><div><strong>Read or listen.</strong> Read today's short article, or read or listen to any English for 10 minutes. Then tap <span class="say">+ 10 min</span>.</div></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Mistakes are good</h2>
+    <p>
+      Everyone makes mistakes. That's how you learn. If you don't understand something, try again, or go to the next
+      step. You can't break anything.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Your voice</h2>
+    <p>
+      When you speak, Chrome turns your words into text. Chrome uses Google's speech service for this. The website never
+      gets or keeps your voice. If you tick <span class="say">Record my voice</span>, the recording stays on your phone,
+      so you can listen to yourself.
+    </p>
+  </section>
+
+  <section>
+    <h2>Tell us what happened</h2>
+    <p>Once a week, send your organiser a short message. You can write in English or Malayalam. Tell them:</p>
+    <ul class="need">
+      <li>What was <strong>easy</strong>, and what was <strong>hard</strong>.</li>
+      <li>Any <strong>word you didn't understand</strong> in the explanations.</li>
+      <li>Anything that <strong>didn't work</strong> on your phone (a button, the sound, the microphone).</li>
+      <li>One English word or phrase you <strong>used outside the website</strong> this week.</li>
+    </ul>
+    <p class="note">
+      Found a mistake in a lesson? Tap <span class="say">Report a mistake</span> at the bottom of the lesson.
+    </p>
+  </section>
+
+  <section class="thanks">
+    <h2>Thank you</h2>
+    <p>
+      Your notes will make the website better for many people who are learning English, just like you. After four
+      weeks, your organiser will ask you a few questions. That's all.
+    </p>
+  </section>
+</main>

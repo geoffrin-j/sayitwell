@@ -1,0 +1,29 @@
+{
+  "name": "say-it-well",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "manifest": "node scripts/manifest.mjs",
+    "dev": "vite",
+    "build": "node scripts/manifest.mjs && tsc -b && vite build",
+    "preview": "vite preview",
+    "check": "npx --yes tsx scripts/check-content.ts",
+    "videos": "npx --yes tsx scripts/video/make-videos.ts"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.2.0",
+    "@supabase/supabase-js": "^2.119.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^3.1.10",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "playwright-core": "^1.56.1",
+    "typescript": "5.6.3",
+    "vite": "5.4.11"
+  }
+}

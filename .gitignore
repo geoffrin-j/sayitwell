@@ -1,0 +1,10 @@
+node_modules
+dist
+*.tsbuildinfo
+node_modules/.cache
+.netlify
+# Secrets: never commit these.
+.env
+.env.*
+# Tip videos made by scripts/video/make-videos.ts
+videos
